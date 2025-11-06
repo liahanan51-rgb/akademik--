@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Nilai Mahasiswa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Sistem Input Nilai Mahasiswa</h1>
+            <p>Kelola data nilai mahasiswa dengan mudah</p>
+        </header>
+
+        <!-- Message Area -->
+        <div id="message" class="message" style="display: none;"></div>
+
+        <!-- Loading Indicator -->
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Loading...</p>
+        </div>
+
+        <!-- Button Tambah -->
+        <div class="action-bar">
+            <button id="btnTambah" class="btn-primary">
+                ➕ Tambah Data Mahasiswa
+            </button>
+        </div>
+
+        <!-- Form Section (Hidden by default) -->
+        <div id="formSection" class="form-section" style="display: none;">
+            <div class="form-card">
+                <h2 id="formTitle">Tambah Data Mahasiswa</h2>
+                <form id="mahasiswaForm">
+                    <input type="hidden" id="mahasiswaId">
+                    
+                    <div class="form-group">
+                        <label for="nim">NIM</label>
+                        <input type="text" id="nim" required placeholder="Masukkan NIM">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nama">Nama Mahasiswa</label>
+                        <input type="text" id="nama" required placeholder="Masukkan nama lengkap">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mataKuliah">Mata Kuliah</label>
+                        <input type="text" id="mataKuliah" required placeholder="Masukkan nama mata kuliah">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nilai">Nilai (0-100)</label>
+                        <input type="number" id="nilai" min="0" max="100" required placeholder="Masukkan nilai">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="submitBtn" class="btn-primary">Simpan</button>
+                        <button type="button" id="btnCancel" class="btn-secondary">Batal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Table Section -->
+        <div class="table-section">
+            <h2>📋 Data Nilai Mahasiswa</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>NIM</th>
+                            <th>Nama</th>
+                            <th>Mata Kuliah</th>
+                            <th>Nilai</th>
+                            <th>Grade</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mahasiswaTableBody">
+                        <tr>
+                            <td colspan="7" class="text-center">Loading data...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Sistem Input Nilai Mahasiswa | Powered by Firebase Firestore</p>
+        </footer>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module" src="logic.js"></script>
+</body>
+</html>
